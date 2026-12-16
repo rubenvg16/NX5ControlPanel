@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lol-team-panel-poc",
+  "main": "src/index.mjs",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "vars": {
+    // Public OAuth web client ID (the same value as GOOGLE_CLIENT_ID in the local .env).
+    "GOOGLE_CLIENT_ID": "REPLACE_WITH_GOOGLE_CLIENT_ID"
+  },
+  // INVITED_EMAILS is private: set it with `npx wrangler secret put INVITED_EMAILS`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lol-team-panel-poc",
+      // Replace with the id printed by `npx wrangler d1 create lol-team-panel-poc`.
+      "database_id": "REPLACE_WITH_DATABASE_ID"
+    }
+  ]
+}

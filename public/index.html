@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2f2336">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/brand/nx5.png">
+  <title>NX5 · Espacio del equipo</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/board.css">
+  <link rel="stylesheet" href="/task-drag.css">
+  <link rel="stylesheet" href="/calendar.css">
+  <script type="module" src="/board.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Saltar al contenido</a>
+  <main id="workspace" tabindex="-1">
+    <header class="masthead">
+      <div class="brand-lockup">
+        <div class="brand-mark"><img src="/brand/nx5.png" alt="NX5" width="100" height="100"></div>
+        <div>
+          <h1>Base del equipo</h1><p class="team-game">NX5 · League of Legends</p>
+        </div>
+      </div>
+      <div class="header-tools">
+        <p class="private-label">Panel privado</p>
+        <p id="live-status" class="live-status" aria-live="polite" data-state="reconnecting" hidden><span class="live-dot" aria-hidden="true"></span><span id="live-text">Reconectando…</span></p>
+        <button id="signout-mobile" class="header-signout" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m9-8h8v16h-8"/></svg>Salir<span class="visually-hidden"> del panel</span></button>
+      </div>
+    </header>
+    <section id="signin" aria-labelledby="signin-title">
+      <div class="signin-content">
+        <h2 id="signin-title">Base del equipo</h2>
+        <p>NX5 · League of Legends</p>
+        <div class="google-signin">
+          <span class="google-signin-face" aria-hidden="true"><span class="google-signin-logo"><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></span>Entrar con Google</span>
+          <div id="google-button"></div>
+        </div>
+      </div>
+    </section>
+    <section id="team" aria-label="Panel del equipo" hidden>
+      <nav class="actions" aria-label="Secciones del panel">
+        <div class="sidebar-brand"><img src="/brand/nx5.png" alt="NX5" width="44" height="44"><div><strong>NX5</strong><span>Espacio del equipo</span></div></div>
+        <button id="show-home" type="button" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button id="show-tasks" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16m6-16v16M5 8h2m4 0h2m4 0h2"/></svg>Tareas</button>
+        <button id="show-calendar" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Calendario</button>
+        <button id="show-directory" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5h7l2 2h9v13H3z"/></svg>Directorio</button>
+        <button id="show-settings" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Ajustes</button>
+        <button id="signout" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5m5 5H3m9-8h8v16h-8"/></svg>Salir del panel</button>
+      </nav>
+      <section id="home-view" aria-labelledby="home-title">
+        <div class="view-heading"><div><h2 id="home-title">Tu espacio de equipo</h2><p>Lo próximo del equipo, de un vistazo.</p></div></div>
+        <div class="home-grid">
+          <section class="card" aria-labelledby="home-events-title">
+            <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><h3 id="home-events-title">Próximos eventos</h3><button id="home-calendar" class="text-button" type="button">Ver calendario</button></div>
+            <p id="home-events-status" class="card-status" role="status"></p>
+            <ul id="home-events" class="home-list"></ul>
+          </section>
+          <section class="card" aria-labelledby="home-tasks-title">
+            <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16m6-16v16"/></svg><h3 id="home-tasks-title">Mis tareas</h3><span id="home-tasks-count" class="count-badge">0</span><button id="home-board" class="text-button" type="button">Ver tablero</button></div>
+            <p id="home-tasks-status" class="card-status" role="status"></p>
+            <ul id="home-tasks" class="home-list"></ul>
+          </section>
+          <section class="card favorites-panel" aria-labelledby="favorites-title">
+            <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.6 6.2.9-4.5 4.4 1 6.1L12 17l-5.5 3 1-6.1L3 9.5l6.2-.9z"/></svg><h3 id="favorites-title">Mis favoritos</h3></div>
+            <p id="favorites-status" class="card-status" role="status"></p>
+            <ul id="home-favorites" class="home-list"></ul>
+          </section>
+          <section class="card" aria-labelledby="home-quick-title">
+            <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5h7l2 2h9v13H3z"/></svg><h3 id="home-quick-title">Documentos del equipo</h3></div>
+            <p id="home-status" class="card-status" role="status"></p>
+            <ul id="home-links" class="home-list"></ul>
+            <div class="card-foot">
+              <button id="home-drive" type="button" class="secondary-action"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Todo el directorio</button>
+              <button id="home-contacts" type="button" class="secondary-action"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 2 4v2"/></svg>Contactos</button>
+            </div>
+          </section>
+        </div>
+        <div data-nx5-social></div>
+      </section>
+      <section id="task-view" aria-labelledby="task-view-title" hidden>
+      <div class="view-heading"><div><h2 id="task-view-title">Tablón de tareas</h2><p>De la primera idea a la última tarea completada.</p></div>
+      <div class="actions">
+        <button id="refresh" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg>Actualizar tareas</button>
+        <button id="new-task" class="primary" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nueva nota</button>
+      </div></div>
+      <div id="task-filters" class="task-filters filter-bar" role="search" aria-label="Filtrar tareas">
+        <div class="filter-row">
+          <label class="filter-search">Buscar<input id="task-search" type="search" maxlength="90" placeholder="Buscar por título o descripción…"></label>
+          <button id="filters-toggle" class="filters-toggle" type="button" aria-expanded="false" aria-controls="filter-fields">Filtros</button>
+        </div>
+        <div id="filter-fields" class="filter-fields filter-panel">
+          <label>Etiqueta<select id="filter-label"><option value="">Todas</option></select></label>
+          <label>Responsable<select id="filter-assignee"><option value="">Todos</option><option value="__me">Mis tareas</option><option value="__none">Sin asignar</option></select></label>
+          <label>Prioridad<select id="filter-priority"><option value="">Todas</option><option value="urgent">Urgente</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select></label>
+          <button id="toggle-archived" type="button" aria-pressed="false">Ver archivadas</button>
+        </div>
+        <div id="filter-chips" class="filter-chips" role="group" aria-label="Filtros activos" hidden></div>
+      </div>
+      <div id="column-tabs" class="column-tabs" role="tablist" aria-label="Columnas del tablero"></div>
+      <div class="board" id="board"></div>
+      <section id="archived-view" aria-labelledby="archived-title" hidden>
+        <h3 id="archived-title">Tareas archivadas</h3>
+        <p id="archived-status" role="status"></p>
+        <ul id="archived-list"></ul>
+      </section>
+      </section>
+      <section id="calendar-view" aria-label="Calendario" hidden></section>
+      <section id="directory-view" aria-labelledby="directory-title" hidden>
+        <div class="view-heading"><div><h2 id="directory-title">Recursos y contactos</h2><p>El directorio compartido de NX5, en un solo lugar.</p></div>
+          <div class="actions">
+          <button id="refresh-directory" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg>Actualizar directorio</button>
+          <button id="add-resource" type="button" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Agregar recurso</button>
+          </div></div>
+        <div id="directory-filters" class="directory-filters filter-bar" role="search" aria-label="Filtrar el directorio">
+          <div class="filter-row">
+            <label class="filter-search">Buscar en el directorio<input id="resource-search" type="search" placeholder="Buscar por nombre o descripción…"></label>
+            <button id="directory-filters-toggle" class="filters-toggle" type="button" aria-expanded="false" aria-controls="directory-filter-fields">Filtros</button>
+          </div>
+          <div id="directory-filter-fields" class="filter-fields filter-panel">
+            <label>Categoría<select id="resource-filter"><option value="">Todas</option><option value="drive">Drive</option><option value="contact">Contactos</option><option value="social">Redes</option></select></label>
+            <label>Mostrar<select id="resource-view"><option value="">Activos</option><option value="favorites">Mis favoritos</option></select></label>
+            <button id="toggle-archived-resources" type="button" aria-pressed="false">Ver archivados</button>
+          </div>
+          <div id="directory-chips" class="filter-chips" role="group" aria-label="Filtros activos" hidden></div>
+        </div>
+        <div data-nx5-social></div>
+        <details id="category-details">
+          <summary>Nueva categoría</summary>
+          <form id="category-form" class="actions">
+            <label>Nombre de la categoría para el equipo<input id="category-name" maxlength="100" required></label>
+            <button type="submit" id="create-category" disabled>Crear categoría</button>
+            <p id="category-error" role="status"></p>
+          </form>
+        </details>
+        <p id="directory-status" role="status"></p>
+        <ul id="resources"></ul>
+      </section>
+      <section id="settings-view" aria-labelledby="settings-title" hidden>
+        <div class="view-heading"><div><h2 id="settings-title">Ajustes</h2><p>Elige tus notificaciones para el móvil. En el panel abierto verás avisos breves de cambios de otras personas.</p></div></div>
+        <p class="settings-hint settings-intro">Cada cambio se guarda al momento. <span id="notify-status" class="settings-status" role="status"></span></p>
+        <div class="settings-grid">
+          <form id="notify-form" class="settings-form" aria-labelledby="settings-title">
+            <section class="card settings-group settings-tasks" aria-labelledby="notify-title">
+              <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16m6-16v16"/></svg><h3 id="notify-title">Tareas</h3></div>
+              <ul class="switch-list">
+              <li><input id="notify-created" type="checkbox" role="switch" name="created"><label class="switch-label" for="notify-created"><strong>Tarea nueva</strong><small>Cuando alguien crea una tarea.</small></label></li>
+              <li><input id="notify-moved" type="checkbox" role="switch" name="moved"><label class="switch-label" for="notify-moved"><strong>Cambio de columna</strong><small>Cuando alguien mueve una tarea a otra columna.</small></label></li>
+              <li><input id="notify-edited" type="checkbox" role="switch" name="edited"><label class="switch-label" for="notify-edited"><strong>Edición de tarea</strong><small>Cuando alguien cambia el título, la descripción, la prioridad, la fecha, la hora o las etiquetas.</small></label></li>
+              <li><input id="notify-assigned" type="checkbox" role="switch" name="assigned"><label class="switch-label" for="notify-assigned"><strong>Te asignan una tarea</strong><small>Cuando alguien te pone como responsable de una tarea.</small></label></li>
+              <li><input id="notify-commented" type="checkbox" role="switch" name="commented"><label class="switch-label" for="notify-commented"><strong>Comentarios</strong><small>Cuando alguien comenta una tarea.</small></label></li>
+              <li><input id="notify-checklist" type="checkbox" role="switch" name="checklist"><label class="switch-label" for="notify-checklist"><strong>Subtareas</strong><small>Cuando alguien añade, edita, completa o elimina una subtarea.</small></label></li>
+              <li><input id="notify-links" type="checkbox" role="switch" name="links"><label class="switch-label" for="notify-links"><strong>Enlaces</strong><small>Cuando alguien añade o elimina un enlace de una tarea.</small></label></li>
+              <li><input id="notify-archive" type="checkbox" role="switch" name="archive"><label class="switch-label" for="notify-archive"><strong>Archivar, restaurar y borrar</strong><small>Cuando alguien archiva, restaura o borra una tarea.</small></label></li>
+              </ul>
+            </section>
+            <section class="card settings-group" aria-labelledby="notify-calendar-title">
+              <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><h3 id="notify-calendar-title">Calendario y recordatorios</h3></div>
+              <ul class="switch-list">
+              <li><input id="notify-calendar" class="switch" type="checkbox" name="calendar"><label class="switch-label" for="notify-calendar"><strong>Cambios en mis eventos</strong><small>Cuando se crea, edita o cancela un evento en el que participo.</small></label></li>
+              </ul>
+              <div class="settings-fields">
+                <label>Antes de mis eventos<select id="notify-eventMinutes"></select></label>
+                <label>Antes del vencimiento de mis tareas asignadas<select id="notify-taskMinutes"></select></label>
+              </div>
+            </section>
+            <section class="card settings-group" aria-labelledby="notify-directory-title">
+              <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5h7l2 2h9v13H3z"/></svg><h3 id="notify-directory-title">Directorio</h3></div>
+              <ul class="switch-list">
+              <li><input id="notify-directory" type="checkbox" role="switch" name="directory"><label class="switch-label" for="notify-directory"><strong>Directorio</strong><small>Cuando alguien añade o edita un recurso del directorio.</small></label></li>
+              </ul>
+            </section>
+          </form>
+          <section class="card settings-group" aria-labelledby="device-title">
+            <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/></svg><h3 id="device-title">Este dispositivo</h3></div>
+            <p id="device-status" class="settings-status" role="status">Comprobando…</p>
+            <p id="device-help" class="settings-hint"></p>
+            <div class="actions">
+              <button id="device-enable" class="primary" type="button" hidden>Activar notificaciones en este dispositivo</button>
+              <button id="device-disable" type="button" hidden>Desactivar en este dispositivo</button>
+            </div>
+            <p id="device-note" class="settings-hint">En el móvil, las notificaciones solo funcionan cuando el panel esté publicado con HTTPS. En iPhone, primero añade el panel a la pantalla de inicio (Compartir → «Añadir a pantalla de inicio») y ábrelo desde ahí.</p>
+          </section>
+          <section class="card settings-group" aria-labelledby="appearance-title">
+            <div class="card-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg><h3 id="appearance-title">Apariencia</h3></div>
+            <div class="theme-row">
+              <div class="switch-label"><strong>Modo oscuro</strong><small>Fondo oscuro para trabajar con menos brillo. Si lo apagas, verás el tema claro.</small></div>
+              <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar a modo oscuro">
+                <span class="theme-thumb" aria-hidden="true">
+                  <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+                  <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+    <template id="nx5-social-template">
+      <section class="nx5-social" aria-label="Redes oficiales de NX5">
+        <h3>Redes oficiales de NX5</h3>
+        <div class="nx5-social-card">
+          <a class="nx5-social-link nx5-social-tiktok" href="https://www.tiktok.com/@nx5esports_" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.6 0h-4v16a3 3 0 1 1-2.1-2.86V9.08A7 7 0 1 0 16.6 16V7.9a9.1 9.1 0 0 0 5.3 1.7v-4A5.4 5.4 0 0 1 16.6 0Z"/></svg>
+          </a>
+          <a class="nx5-social-link nx5-social-x" href="https://x.com/eSportsNX5" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.1L5.7 22H2.5l7.4-8.5L2.2 2h6.5l4.4 6.6L18.9 2Zm-1.1 18h1.7L7.7 3.9H5.9L17.8 20Z"/></svg>
+          </a>
+          <a class="nx5-social-link nx5-social-twitch" href="https://www.twitch.tv/esportsnx5" target="_blank" rel="noopener noreferrer" aria-label="Twitch" title="Twitch">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 2h19v13l-5 5h-5l-3 3H6v-3H2V5l1-3Zm2 2v13h4v3l3-3h5l3-3V4H5Zm5 3h2v6h-2V7Zm5 0h2v6h-2V7Z"/></svg>
+          </a>
+          <a class="nx5-social-link nx5-social-youtube" href="https://www.youtube.com/@NX5eSports" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22.5 6.3a2.8 2.8 0 0 0-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5a2.8 2.8 0 0 0-2 2C1 8.1 1 12 1 12s0 3.9.5 5.7a2.8 2.8 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.8 2.8 0 0 0 2-2c.5-1.8.5-5.7.5-5.7s0-3.9-.5-5.7ZM10 8.6v6.8l6-3.4-6-3.4Z"/></svg>
+          </a>
+        </div>
+      </section>
+    </template>
+    <p id="notice" role="status"></p>
+    <div id="live-notices" role="status" aria-live="polite"></div>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Nueva nota</h2>
+      <div id="conflict-bar" class="conflict-bar" role="status" hidden><span>Otra persona ha cambiado esta tarea</span><button id="conflict-reload" type="button">Recargar</button></div>
+      <form id="entry" class="panel" data-tone="fields">
+        <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v3H8zM8 5.5H6V21h12V5.5h-2M9 12h6M9 16h4"/></svg></span><h3 id="fields-title">Datos de la tarea</h3></div>
+        <label>Tarea<input name="title" maxlength="90" required autofocus></label>
+        <label>Descripción (opcional)<textarea name="description" maxlength="2000" rows="3"></textarea></label>
+        <label>Prioridad<select name="priority"><option value="urgent">Urgente</option><option value="high">Alta</option><option value="medium" selected>Media</option><option value="low">Baja</option></select></label>
+        <fieldset id="label-field">
+          <legend>Etiquetas (escribe las que quieras)</legend>
+          <ul id="label-chips" class="chips"></ul>
+          <div class="inline-add"><input id="label-input" maxlength="24" aria-label="Nueva etiqueta" placeholder="Contenido, Sponsors…"><button id="add-label" type="button">Añadir etiqueta</button></div>
+          <div id="label-suggestions" class="chips" aria-label="Etiquetas ya usadas"></div>
+        </fieldset>
+        <fieldset id="assignee-field">
+          <legend>Responsables</legend>
+          <p id="legacy-owner" hidden></p>
+          <div id="assignees"></div>
+        </fieldset>
+        <label>Fecha límite (opcional)<input type="date" name="due"></label>
+        <label>Hora límite (opcional, Europe/Madrid)<input type="time" name="dueTime" aria-describedby="deadline-hint" disabled></label>
+        <p id="deadline-hint" class="hint">Sin hora se usan las 23:59. Sin fecha no hay recordatorio.</p>
+        <p id="form-error" role="status"></p>
+      </form>
+      <div id="task-extra">
+        <p id="mode-hint" class="hint"></p>
+        <p id="detail-status" role="status"></p>
+        <section class="panel" data-tone="links" aria-labelledby="links-title">
+          <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3 id="links-title">Enlaces</h3><span class="panel-count" id="links-count">0</span></div>
+          <ul id="links" class="detail-list"></ul>
+          <form id="link-form" class="stack">
+            <label>Título del enlace<input id="link-title" name="title" maxlength="80"></label>
+            <label>Enlace HTTPS<input id="link-url" name="url" type="url" maxlength="2048" placeholder="https://drive.google.com/…"></label>
+            <p id="link-error" role="status"></p>
+            <button type="submit">Añadir enlace</button>
+          </form>
+        </section>
+        <section class="panel-slot" data-tone="subtasks" aria-labelledby="checklist-title">
+          <h3 id="checklist-title" class="visually-hidden">Subtareas</h3>
+          <button id="add-subtasks" type="button" class="panel-add">+ Añadir subtareas</button>
+          <details id="checklist-details" class="panel" hidden>
+            <summary><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/></svg></span><span class="panel-title" id="checklist-summary">Subtareas</span><svg class="panel-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p id="checklist-progress"></p>
+            <ul id="checklist" class="detail-list"></ul>
+            <form id="checklist-form" class="inline-add"><input id="checklist-text" name="text" maxlength="200" aria-label="Nueva subtarea" placeholder="Nueva subtarea"><button type="submit">Añadir</button></form>
+          </details>
+        </section>
+        <section class="panel" data-tone="comments" aria-labelledby="comments-title">
+          <div class="panel-head"><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3 id="comments-title">Comentarios</h3><span class="panel-count" id="comments-count">0</span></div>
+          <ul id="comments" class="detail-list"></ul>
+          <form id="comment-form" class="stack">
+            <label>Nuevo comentario<textarea id="comment-body-input" name="body" maxlength="2000" rows="2"></textarea></label>
+            <button type="submit" id="comment-submit">Comentar</button>
+          </form>
+        </section>
+        <div id="edit-only" hidden>
+          <details id="history-details" class="panel" data-tone="history">
+            <summary><span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="panel-title" id="history-summary">Historial</span><svg class="panel-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ol id="history" class="detail-list"></ol>
+          </details>
+          <section class="danger-zone" aria-labelledby="archive-title">
+            <div class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg></div>
+            <div class="danger-copy"><h3 id="archive-title">Archivar</h3><p>La tarea sale del tablero. Podrás recuperarla desde «Ver archivadas».</p></div>
+            <button type="button" id="archive-task" class="danger">Archivar tarea</button>
+          </section>
+        </div>
+      </div>
+      <div class="actions dialog-actions" id="dialog-actions"><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit" form="entry" id="save-task">Agregar nota</button></div>
+    </dialog>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <form id="confirm-form">
+        <h2 id="confirm-title">Borrar definitivamente</h2>
+        <p id="confirm-text"></p>
+        <div class="actions"><button type="button" id="confirm-cancel">Cancelar</button><button class="danger" type="submit" id="confirm-ok">Borrar definitivamente</button></div>
+      </form>
+    </dialog>
+    <dialog id="resource-editor" aria-labelledby="resource-editor-title">
+      <form id="resource-form">
+        <h2 id="resource-editor-title">Agregar recurso</h2>
+        <label>Nombre<input name="name" maxlength="100" required autofocus></label>
+        <label>Categoría<select name="category"><option value="drive">Drive</option><option value="contact">Contacto</option><option value="social">Redes</option></select></label>
+        <label>Descripción<textarea name="description" maxlength="500" rows="3" required></textarea></label>
+        <label>Enlace HTTPS<input name="url" type="url" maxlength="2048" aria-describedby="resource-hint"></label>
+        <p id="resource-hint">El enlace es opcional para contactos. No incluyas contraseñas ni enlaces que den acceso por sí solos.</p>
+        <p id="resource-error" role="status"></p>
+        <div class="actions"><button id="cancel-resource" type="button">Cancelar</button><button type="submit" class="primary">Guardar recurso</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

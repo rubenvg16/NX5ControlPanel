@@ -1,0 +1,13 @@
+{
+  "name": "lol-team-panel-cloudflare-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir dist"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

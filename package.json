@@ -1,0 +1,16 @@
+{
+  "name": "lol-team-panel",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/start.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "google-auth-library": "11.3.4",
+    "web-push": "4.0.0"
+  }
+}

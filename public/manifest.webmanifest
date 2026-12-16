@@ -1,0 +1,11 @@
+{
+  "name": "NX5 · Espacio del equipo",
+  "short_name": "NX5",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#26351b",
+  "background_color": "#fafbf8",
+  "lang": "es",
+  "icons": [{ "src": "/brand/nx5.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}
