@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Conectar TikTok · NX5 Panel</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <main>
+    <h1>Último paso</h1>
+    <p id="intro">Copia esta dirección y pégala en el panel, en «Pega aquí la dirección a la que te llevó TikTok».</p>
+    <textarea id="url" rows="5" readonly aria-labelledby="intro"></textarea>
+    <p><button id="copy" type="button">Copiar dirección</button> <span id="status" role="status"></span></p>
+    <p class="note">Esta página no envía la dirección a ningún sitio: solo te la muestra. El código caduca en unos minutos y solo sirve una vez.</p>
+  </main>
+  <script>
+    const field = document.getElementById('url');
+    const status = document.getElementById('status');
+    field.value = location.href;
+    if (!new URLSearchParams(location.search).has('code') && !new URLSearchParams(location.search).has('error')) {
+      status.textContent = 'Esta dirección no trae código de TikTok. Vuelve al panel y pulsa «Conectar cuenta de TikTok».';
+    }
+    document.getElementById('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = 'Copiada. Vuelve al panel y pégala.';
+      } catch {
+        field.select();
+        status.textContent = 'Selecciona el texto y cópialo con Ctrl+C.';
+      }
+    });
+  </script>
+</body>
+</html>
